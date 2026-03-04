@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 7 Student Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Grade 7 Student Hub</h1>
+    <p>Manage students, track daily attendance, and record subject results.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Student Management</h2>
+      <form id="student-form" class="grid-form">
+        <label>
+          Student ID
+          <input type="text" id="student-id" required placeholder="G7-001" />
+        </label>
+        <label>
+          Full Name
+          <input type="text" id="student-name" required placeholder="Amina Hassan" />
+        </label>
+        <label>
+          Section
+          <input type="text" id="student-section" required placeholder="7A" />
+        </label>
+        <button type="submit">Add Student</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Section</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="students-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Attendance Tracker</h2>
+      <form id="attendance-form" class="grid-form">
+        <label>
+          Date
+          <input type="date" id="attendance-date" required />
+        </label>
+        <label>
+          Student
+          <select id="attendance-student" required></select>
+        </label>
+        <label>
+          Status
+          <select id="attendance-status" required>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+            <option value="Late">Late</option>
+          </select>
+        </label>
+        <button type="submit">Mark Attendance</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Student</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="attendance-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Result Manager</h2>
+      <form id="result-form" class="grid-form">
+        <label>
+          Student
+          <select id="result-student" required></select>
+        </label>
+        <label>
+          Subject
+          <input type="text" id="result-subject" required placeholder="Mathematics" />
+        </label>
+        <label>
+          Marks (0 - 100)
+          <input type="number" id="result-marks" min="0" max="100" required />
+        </label>
+        <button type="submit">Save Result</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Subject</th>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Built with JavaScript for Grade 7 classroom administration.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
